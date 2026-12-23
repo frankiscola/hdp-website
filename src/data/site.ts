@@ -211,6 +211,39 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    slug: "hyper4rail-harmonised-hyperloop-concept",
+    title: "Hyper4Rail delivers the Harmonised Hyperloop Concept",
+    date: "24 November 2026",
+    category: "Research",
+    excerpt:
+      "Deliverable D2.3 brings the Concept of Operations, architecture and requirements, a preliminary safety framework and a detailed design concept into one technical reference for European hyperloop.",
+    image:
+      "https://images.squarespace-cdn.com/content/v1/64e74196d472e811c33e6a78/1795520458402-6JAGS3GFD3TCOF6HM5QO/Picture+1.png",
+    body: [
+      "Hyper4Rail has published Deliverable D2.3, the Harmonised Hyperloop Concept. It is the outcome Work Package 2 was set up to deliver: a single concept, converged among the hyperloop promoters, developers and key stakeholders participating in the project.",
+      "The deliverable is structured in four parts: the Concept of Operations, led by RFI; Architecture and Requirements, led by GESTE; Hazard, Risk and Mitigation, led by GESTE; and the Detailed Design Concept, led by TUM.",
+      "The Concept of Operations is validated by stakeholders and focuses on long-distance passenger services, to complement and extend the reach of high-speed rail. The system architecture and requirements are aligned with EN 17930:2024. The preliminary safety framework builds on ERA’s Common Safety Method and targets the safety level of existing rail and aviation systems.",
+      "The detailed design concept makes clear choices on key subsystems, including hybrid electromagnetic suspension (HEMS) levitation, an LSM-based booster propulsion architecture and a 5.4 m tube envelope. Together they define a reference concept of 30-passenger pods operating in convoys at a cruising speed of 750–1,000 km/h, selected from six candidate system concepts.",
+      "The harmonised concept is the technical baseline for the TRL4 subsystem validation in WP4 and for the hyperloop roadmap in WP5. It also supports the business case and network analysis in WP3, and sets the basis for a future 1:1-scale demonstrator blueprint.",
+      "The results are at a conceptual level and subject to further refinement. The study is exploratory and does not replace formal feasibility assessments or regulatory processes. The deliverable has not yet been approved by EU-Rail.",
+    ],
+  },
+  {
+    slug: "hardt-hyperloop-new-funding",
+    title: "Hardt Hyperloop secures new funding to restart development",
+    date: "5 November 2026",
+    category: "Industry",
+    excerpt:
+      "Hardt Hyperloop has closed a multi-million euro investment round led by US investor Green Rock.",
+    image:
+      "https://images.squarespace-cdn.com/content/v1/64e74196d472e811c33e6a78/1793882344294-GUW7VDF21R5Q682EC96R/hardt.webp",
+    body: [
+      "Hardt Hyperloop has closed a multi-million euro investment round led by US investor Green Rock, with existing backers including Perpetuum Ventures and Urban Impact Ventures also taking part.",
+      "The investment secures the continued operations of the Hardt Group, after one of its companies entered bankruptcy proceedings earlier in 2026. The funds will be used to advance Hardt’s technology, prepare planned hyperloop projects and develop new ones.",
+      "Hardt and Green Rock have also agreed to collaborate on hyperloop projects across the Americas.",
+    ],
+  },
+  {
     slug: "uitp-summit-2025-hamburg",
     title: "Advancing Hyperloop Development in Hamburg: UITP Summit 2025",
     date: "19 June 2025",
