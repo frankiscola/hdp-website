@@ -57,7 +57,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <nav className="flex items-center gap-1">
             <div className="surface-glass flex items-center gap-1 rounded-full px-2 py-1.5 transition-all duration-500">
               {navItems.map((item) =>
@@ -66,7 +66,7 @@ export function SiteHeader() {
                     <button
                       type="button"
                       className={cn(
-                        "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                        "flex items-center gap-1 rounded-full whitespace-nowrap px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
                         item.children.some((c) => c.to === pathname) &&
                           "bg-secondary/70 text-foreground",
                       )}
@@ -96,7 +96,7 @@ export function SiteHeader() {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    className="rounded-full whitespace-nowrap px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                     activeProps={{ className: "text-foreground bg-secondary/70" }}
                   >
                     {item.label}
@@ -112,7 +112,7 @@ export function SiteHeader() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="surface-glass flex h-10 w-10 items-center justify-center rounded-full lg:hidden"
+          className="surface-glass flex h-10 w-10 items-center justify-center rounded-full xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -127,7 +127,7 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-0 z-40 flex flex-col justify-center gap-2 overflow-y-auto bg-background/95 px-8 py-24 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 top-0 z-40 flex flex-col gap-2 overflow-y-auto bg-background/95 px-8 py-24 backdrop-blur-xl xl:hidden"
           >
             {navItems.map((item, i) =>
               item.children ? (
@@ -164,7 +164,9 @@ export function SiteHeader() {
                         <div className="flex flex-col gap-1 pb-4 pl-4">
                           {item.children.map((child) => (
                             <Link
-                              key={child.to + (child.hash ?? "") + JSON.stringify(child.search ?? {})}
+                              key={
+                                child.to + (child.hash ?? "") + JSON.stringify(child.search ?? {})
+                              }
                               to={child.to}
                               {...(child.hash ? { hash: child.hash } : {})}
                               {...(child.search ? { search: child.search } : {})}

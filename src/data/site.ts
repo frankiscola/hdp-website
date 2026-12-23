@@ -14,32 +14,29 @@ export const navItems: NavItem[] = [
     label: "Program",
     children: [
       { label: "The HDP", to: "/about-hdp" },
-      { label: "Research", to: "/research" },
       { label: "The Challenge", to: "/thechallenge-hdp" },
+      { label: "Research", to: "/research" },
     ],
   },
   { label: "Hyperloop", to: "/hyperloop" },
   { label: "Testing Infrastructure", to: "/testing-infrastructure" },
   { label: "Partners", to: "/partners" },
+  { label: "Results & Downloads", to: "/hyperloop-portal" },
+  { label: "HyperHub Portal", to: "/hyperhub" },
   {
-    label: "Portals",
+    label: "News & Events",
     children: [
-      { label: "Research Portal", to: "/hyperloop-portal" },
-      { label: "HyperHub Portal", to: "/hyperhub" },
+      { label: "News", to: "/news" },
+      { label: "InnoTrans 2026", to: "/innotrans-2026" },
     ],
   },
-  {
-    label: "Events",
-    children: [{ label: "InnoTrans 2026", to: "/innotrans-2026" }],
-  },
-  { label: "News", to: "/news" },
   {
     label: "About us",
     children: [
       { label: "Team and Board", to: "/team-and-board" },
       { label: "Open Positions", to: "/open-positions" },
-      { label: "FAQ", to: "/faq" },
       { label: "Contact", to: "/contact" },
+      { label: "FAQ", to: "/faq" },
     ],
   },
 ];

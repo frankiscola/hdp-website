@@ -13,16 +13,17 @@ import { portalCategories, portalDocuments, portalTags, type PortalCategory } fr
 export const Route = createFileRoute("/hyperloop-portal")({
   head: () => ({
     meta: [
-      { title: "Hyperloop Research Portal – Hyperloop Development Program" },
+      { title: "Results & Downloads – Hyperloop Development Program" },
       {
         name: "description",
         content:
           "A searchable repository of hyperloop knowledge: research, company publications, EU-funded project outputs and student team papers, filterable by topic and year.",
       },
-      { property: "og:title", content: "Hyperloop Research Portal – Hyperloop Development Program" },
+      { property: "og:title", content: "Results & Downloads – Hyperloop Development Program" },
       {
         property: "og:description",
-        content: "The growing repository of hyperloop research, company and student team knowledge.",
+        content:
+          "The growing repository of hyperloop research, company and student team knowledge.",
       },
       { property: "og:url", content: absoluteUrl("/hyperloop-portal") },
     ],
@@ -89,7 +90,7 @@ function HyperloopPortal() {
     <>
       <PageHero
         eyebrow="Hub"
-        title="Hyperloop Research Portal."
+        title="Results & Downloads."
         intro="One growing repository for hyperloop knowledge — research from the programme, publications from companies and EU-funded projects, and papers from student teams. Search, filter, and find what you need."
         image={tubeLandscape}
         imageLight={tubeLandscapeLight}
