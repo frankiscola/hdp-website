@@ -80,16 +80,27 @@ const THEMED_LOGOS = new Set([
   "warwick-hyperloop",
 ]);
 
-/** A team's own pair wins; otherwise use the prepared one, matched by file name. */
-function themedLogos(team: { logoUrl?: string; logoLightUrl?: string; logoDarkUrl?: string }) {
+/** A team's own pair wins; otherwise match the prepared one by file or team name. */
+function themedLogos(team: {
+  name: string;
+  logoUrl?: string;
+  logoLightUrl?: string;
+  logoDarkUrl?: string;
+}) {
   if (team.logoLightUrl && team.logoDarkUrl) {
     return { light: team.logoLightUrl, dark: team.logoDarkUrl };
   }
-  const slug = team.logoUrl
+  const fileName = team.logoUrl
+    ?.split("?")[0]
     ?.split("/")
     .pop()
     ?.replace(/\.\w+$/, "");
-  if (!slug || !THEMED_LOGOS.has(slug)) return null;
+  const nameSlug = team.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const slug = [fileName, nameSlug].find((s) => s && THEMED_LOGOS.has(s));
+  if (!slug) return null;
   const base = `/team-logos/themed/${slug}`;
   return { light: `${base}-light.png`, dark: `${base}-dark.png` };
 }
@@ -112,7 +123,7 @@ function TeamCard({ team }: { team: Team }) {
 
   return (
     <Magnetic>
-      <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-background/60 p-7 transition-all duration-500 hover:border-primary/50">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-foreground/15 bg-white p-7 shadow-[0_12px_32px_-14px_rgb(15_23_42/0.28)] transition-all duration-500 hover:border-primary/50 hover:shadow-[0_20px_44px_-16px_rgb(15_23_42/0.38)] dark:border-white/20 dark:bg-card dark:shadow-[0_14px_36px_-14px_rgb(0_0_0/0.8)] dark:hover:shadow-[0_22px_48px_-16px_rgb(0_0_0/0.9)]">
         {/* Faint watermark of the team's own logo, sat large in the corner.
             Purely decorative: the small badge above stays the readable mark.
             Skipped for logos with no real transparency (logoWatermark is
