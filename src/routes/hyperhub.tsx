@@ -1,3 +1,4 @@
+import { TeamContact } from "../components/TeamContact";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { absoluteUrl } from "../lib/seo";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -245,6 +246,7 @@ function TeamCard({ team }: { team: Team }) {
             </Link>
           )}
         </div>
+        <TeamContact team={team} />
       </div>
     </Magnetic>
   );
