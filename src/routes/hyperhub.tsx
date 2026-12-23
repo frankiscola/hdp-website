@@ -43,6 +43,57 @@ const COMPANY_VIEWS: { id: CompanyInterest; label: string }[] = [
   { id: "thesis", label: "Academic thesis" },
 ];
 
+// Logos with a light and a dark version in public/team-logos/themed/.
+const THEMED_LOGOS = new Set([
+  "albertaloop",
+  "avishkar-hyperloop",
+  "cornell-hyperloop",
+  "creatiny-technology-society",
+  "delft-hyperloop",
+  "dromos",
+  "duke-hyperloop",
+  "force-hyperloop",
+  "hermod-hyperloop",
+  "hyped",
+  "hyper-pwr",
+  "hypercage",
+  "hyperlink",
+  "hyperloop-manchester",
+  "hyperloop-upv",
+  "hyperloopin-srm",
+  "infinity-hyperloop",
+  "itu-hyperbee",
+  "kilavuz-hyperush",
+  "levitate-hyperloop",
+  "loopmit",
+  "metropolitan-hyperloop",
+  "mu-zero-hyperloop",
+  "partech",
+  "polyloop",
+  "selcuk-kapsul",
+  "smith-engineering-hyperloop",
+  "swissloop",
+  "texas-guadaloop",
+  "transpeed",
+  "vac-vectoor-hyperloop",
+  "vegapod-hyperloop",
+  "warwick-hyperloop",
+]);
+
+/** A team's own pair wins; otherwise use the prepared one, matched by file name. */
+function themedLogos(team: { logoUrl?: string; logoLightUrl?: string; logoDarkUrl?: string }) {
+  if (team.logoLightUrl && team.logoDarkUrl) {
+    return { light: team.logoLightUrl, dark: team.logoDarkUrl };
+  }
+  const slug = team.logoUrl
+    ?.split("/")
+    .pop()
+    ?.replace(/\.\w+$/, "");
+  if (!slug || !THEMED_LOGOS.has(slug)) return null;
+  const base = `/team-logos/themed/${slug}`;
+  return { light: `${base}-light.png`, dark: `${base}-dark.png` };
+}
+
 function TeamCard({ team }: { team: Team }) {
   const initials = team.name
     .split(/\s+/)
@@ -56,6 +107,8 @@ function TeamCard({ team }: { team: Team }) {
     { href: team.instagram, label: `${team.name} on Instagram`, Icon: Instagram },
     { href: team.youtube, label: `${team.name} on YouTube`, Icon: Youtube },
   ].filter((s): s is { href: string; label: string; Icon: typeof Linkedin } => Boolean(s.href));
+
+  const logos = themedLogos(team);
 
   return (
     <Magnetic>
@@ -76,18 +129,18 @@ function TeamCard({ team }: { team: Team }) {
         )}
 
         <div className="relative flex items-start justify-between gap-4">
-          {team.logoLightUrl && team.logoDarkUrl ? (
-            // The team supplied one logo per theme: show the matching one
+          {logos ? (
+            // One logo per theme: show the matching one
             // straight on the card, no badge tile needed.
             <>
               <img
-                src={team.logoLightUrl}
+                src={logos.light}
                 alt={`${team.name} logo`}
                 loading="lazy"
                 className="h-14 w-auto max-w-[8rem] object-contain object-left dark:hidden"
               />
               <img
-                src={team.logoDarkUrl}
+                src={logos.dark}
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
